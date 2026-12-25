@@ -1,8 +1,8 @@
 {
-  "versionName": "2.0.15",
-  "versionCode": 43,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.15.apk",
-  "notes": "新增热更新：游戏名单、速度参数、下载镜像和公告走 GitHub 配置下发，免装新版生效；软件本体换版仍在软件内下载、进度上灵动岛、覆盖安装。",
+  "versionName": "2.0.16",
+  "versionCode": 44,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.16.apk",
+  "notes": "修复检查更新被 CDN 缓存卡旧版：三镜像全拉取最高版本，raw 优先。含热更新。",
   "hot": {
     "configVersion": 1,
     "announcement": "",
