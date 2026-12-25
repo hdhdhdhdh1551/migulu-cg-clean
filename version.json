@@ -1,6 +1,18 @@
 {
-  "versionName": "2.0.14",
-  "versionCode": 42,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.14.apk",
-  "notes": "新增检查更新：设置页手动检查、启动自动检查，检测到新版弹窗提醒；更新下载在软件内进行，进度上灵动岛（解锁流体云、锁屏锁屏岛），下完弹窗安装。"
+  "versionName": "2.0.15",
+  "versionCode": 43,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.15.apk",
+  "notes": "新增热更新：游戏名单、速度参数、下载镜像和公告走 GitHub 配置下发，免装新版生效；软件本体换版仍在软件内下载、进度上灵动岛、覆盖安装。",
+  "hot": {
+    "configVersion": 1,
+    "announcement": "",
+    "announcementId": 0,
+    "games": {},
+    "speed": {},
+    "downloadMirrors": [
+      "https://gh-proxy.com/",
+      "https://ghproxy.net/"
+    ],
+    "cgTag": "v1"
+  }
 }
