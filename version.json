@@ -2,7 +2,7 @@
   "versionName": "2.0.16",
   "versionCode": 44,
   "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.16.apk",
-  "notes": "修复检查更新被 CDN 缓存卡旧版：三镜像全拉取最高版本，raw 优先。含热更新。",
+  "notes": "修复检查更新被 CDN 缓存卡旧版：三镜像全拉取最高版本，raw 优先，请求禁缓存。含热更新。",
   "hot": {
     "configVersion": 1,
     "announcement": "",
