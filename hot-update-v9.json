@@ -1,0 +1,25 @@
+{
+  "configVersion": 9,
+  "announcement": "底部栏透明液态玻璃补丁已发。完成这次强制热更新后，会弹大更新 2.0.23，下载覆盖安装即可，数据保留。",
+  "announcementId": 7,
+  "games": {
+    "amakano3": {},
+    "cafestella": {},
+    "hamidashi": {},
+    "riddlejoker": {},
+    "shinaiyuri": {},
+    "subahibi": {}
+  },
+  "speed": {},
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {}
+}
