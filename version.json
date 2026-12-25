@@ -1,10 +1,10 @@
 {
-  "versionName": "2.0.16",
-  "versionCode": 44,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.16.apk",
-  "notes": "修复检查更新被 CDN 缓存卡旧版：三镜像全拉取最高版本，raw 优先，请求禁缓存。含热更新。",
+  "versionName": "2.0.17",
+  "versionCode": 45,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.17.apk",
+  "notes": "扩大热更新：主题色、首页/设置/向导文案、灵动岛文案模板、游戏卡片远程图与色调全部走 GitHub 配置下发，免装新版生效。",
   "hot": {
-    "configVersion": 1,
+    "configVersion": 2,
     "announcement": "",
     "announcementId": 0,
     "games": {},
@@ -13,6 +13,12 @@
       "https://gh-proxy.com/",
       "https://ghproxy.net/"
     ],
-    "cgTag": "v1"
+    "cgTag": "v1",
+    "theme": {
+      "accentDark": "",
+      "accentLight": "",
+      "aurora": []
+    },
+    "texts": {}
   }
 }
