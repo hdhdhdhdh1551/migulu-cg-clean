@@ -6,9 +6,9 @@
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 8,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v8.json",
-    "size": 539,
+    "mandatoryVersion": 9,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v9.json",
+    "size": 582,
     "chain": [
       {
         "version": 5,
@@ -29,6 +29,11 @@
         "version": 8,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v8.json",
         "size": 539
+      },
+      {
+        "version": 9,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v9.json",
+        "size": 582
       }
     ],
     "announcement": "",
