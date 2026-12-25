@@ -1,0 +1,25 @@
+{
+  "configVersion": 11,
+  "announcement": "强制热更新 v11：新功能说明——以后新游戏 CG、公告、主题色、卡片图、文字、速度参数、游戏排序隐藏、封面都能走强制热更新，不用重装；主题已切粉色。本次不弹安装。",
+  "announcementId": 9,
+  "games": {
+    "amakano3": {},
+    "cafestella": {},
+    "hamidashi": {},
+    "riddlejoker": {},
+    "shinaiyuri": {},
+    "subahibi": {}
+  },
+  "speed": {},
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {}
+}
