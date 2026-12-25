@@ -1,7 +1,7 @@
 {
-  "configVersion": 5,
-  "announcement": "必要热更新完成：这条公告和粉色强调色是全屏必要更新页下载的热更新包下发的，不用装新版。",
-  "announcementId": 3,
+  "configVersion": 6,
+  "announcement": "几 KB 必要热更新测试：这个热更新包只有几 KB，不用装新版，全屏必要更新页下载完就生效。强调色已换成紫色。",
+  "announcementId": 4,
   "games": {},
   "speed": {},
   "downloadMirrors": [
@@ -10,8 +10,8 @@
   ],
   "cgTag": "v1",
   "theme": {
-    "accentDark": "#FF7BAC",
-    "accentLight": "#E85D8A",
+    "accentDark": "#BF5AF2",
+    "accentLight": "#AF52DE",
     "aurora": []
   },
   "texts": {}
