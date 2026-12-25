@@ -4,9 +4,9 @@
   "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.17.apk",
   "notes": "扩大热更新：主题色、首页/设置/向导文案、灵动岛文案模板、游戏卡片远程图与色调全部走 GitHub 配置下发，免装新版生效。",
   "hot": {
-    "configVersion": 2,
-    "announcement": "",
-    "announcementId": 0,
+    "configVersion": 3,
+    "announcement": "必要更新：六款游戏更新已过审，可在 AstroBox 覆盖更新；导入器热更新已生效，本公告即热更下发。覆盖更新勿卸载，存档与已导入 CG 保留。",
+    "announcementId": 1,
     "games": {},
     "speed": {},
     "downloadMirrors": [
@@ -15,8 +15,8 @@
     ],
     "cgTag": "v1",
     "theme": {
-      "accentDark": "",
-      "accentLight": "",
+      "accentDark": "#FF7BAC",
+      "accentLight": "#E85D8A",
       "aurora": []
     },
     "texts": {}
