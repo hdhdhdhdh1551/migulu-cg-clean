@@ -1,0 +1,25 @@
+{
+  "configVersion": 10,
+  "announcement": "强制热更新 v10：已修复误弹安装弹窗，本次不弹安装、不用覆盖装。底部栏透明度是代码写死的，热更新改不了，要等下次大更新才会变透明。",
+  "announcementId": 8,
+  "games": {
+    "amakano3": {},
+    "cafestella": {},
+    "hamidashi": {},
+    "riddlejoker": {},
+    "shinaiyuri": {},
+    "subahibi": {}
+  },
+  "speed": {},
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {}
+}
