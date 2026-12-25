@@ -6,9 +6,9 @@
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 5,
+    "mandatoryVersion": 6,
     "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update.json",
-    "size": 439,
+    "size": 461,
     "announcement": "热更新测试：这条公告只有几 KB，不用装新版，重启或点刷新就生效。强调色已热更成蓝色。",
     "announcementId": 2,
     "games": {},
