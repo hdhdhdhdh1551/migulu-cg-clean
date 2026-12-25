@@ -1,0 +1,25 @@
+{
+  "configVersion": 8,
+  "announcement": "热更新已补齐：从你当前版本直接热更新，不用再安装。以后都这样更新。",
+  "announcementId": 6,
+  "games": {
+    "amakano3": {},
+    "cafestella": {},
+    "hamidashi": {},
+    "riddlejoker": {},
+    "shinaiyuri": {},
+    "subahibi": {}
+  },
+  "speed": {},
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {}
+}

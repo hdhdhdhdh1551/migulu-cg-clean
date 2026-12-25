@@ -1,0 +1,25 @@
+{
+  "configVersion": 5,
+  "announcement": "必要热更新 v5 已补齐。",
+  "announcementId": 3,
+  "games": {
+    "amakano3": {},
+    "cafestella": {},
+    "hamidashi": {},
+    "riddlejoker": {},
+    "shinaiyuri": {},
+    "subahibi": {}
+  },
+  "speed": {},
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {}
+}

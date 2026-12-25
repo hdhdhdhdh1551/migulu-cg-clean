@@ -1,14 +1,36 @@
 {
-  "versionName": "2.0.22",
-  "versionCode": 50,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.22.apk",
-  "notes": "修复热更新包版本不对：逐步换源逐源验版本，旧缓存包不再误杀；以后更新默认走热更新包。",
+  "versionName": "2.0.21",
+  "versionCode": 49,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.21.apk",
+  "notes": "热更新链式补齐：从当前版本直接热更新，不用再安装。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
     "mandatoryVersion": 8,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v8.zip",
-    "size": 2510462,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v8.json",
+    "size": 539,
+    "chain": [
+      {
+        "version": 5,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v5.json",
+        "size": 471
+      },
+      {
+        "version": 6,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v6.json",
+        "size": 471
+      },
+      {
+        "version": 7,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update.zip",
+        "size": 2510480
+      },
+      {
+        "version": 8,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v8.json",
+        "size": 539
+      }
+    ],
     "announcement": "",
     "announcementId": 2,
     "games": {},
