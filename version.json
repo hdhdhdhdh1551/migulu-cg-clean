@@ -1,8 +1,8 @@
 {
-  "versionName": "2.0.17",
-  "versionCode": 45,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.17.apk",
-  "notes": "扩大热更新：主题色、首页/设置/向导文案、灵动岛文案模板、游戏卡片远程图与色调全部走 GitHub 配置下发，免装新版生效。",
+  "versionName": "2.0.18",
+  "versionCode": 46,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.18.apk",
+  "notes": "修复热更新被 CDN 缓存卡旧版：raw 优先、三镜像加代理全拉取取 configVersion 最高，旧配置不降级覆盖。启动即拉最新热配置立即生效，公告弹窗、主题文案直接更新当前软件内容。",
   "hot": {
     "configVersion": 3,
     "announcement": "必要更新：六款游戏更新已过审，可在 AstroBox 覆盖更新；导入器热更新已生效，本公告即热更下发。覆盖更新勿卸载，存档与已导入 CG 保留。",
