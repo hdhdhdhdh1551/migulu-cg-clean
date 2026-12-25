@@ -1,14 +1,14 @@
 {
-  "versionName": "2.0.23",
-  "versionCode": 51,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.23.apk",
-  "notes": "底部导航栏改透明液态玻璃。大更新，弹窗下载上岛覆盖安装。",
+  "versionName": "2.0.22",
+  "versionCode": 50,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.22.apk",
+  "notes": "强制热更新 v9，不弹安装。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
     "mandatoryVersion": 9,
     "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v9.json",
-    "size": 582,
+    "size": 665,
     "chain": [
       {
         "version": 5,
@@ -33,7 +33,7 @@
       {
         "version": 9,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v9.json",
-        "size": 582
+        "size": 665
       }
     ],
     "announcement": "",
