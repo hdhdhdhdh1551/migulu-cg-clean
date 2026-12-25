@@ -1,14 +1,14 @@
 {
-  "versionName": "2.0.22",
-  "versionCode": 50,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.22.apk",
-  "notes": "强制热更新 v9，不弹安装。",
+  "versionName": "2.0.19",
+  "versionCode": 47,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.19.apk",
+  "notes": "强制热更新 v10，不弹安装。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 9,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v9.json",
-    "size": 665,
+    "mandatoryVersion": 10,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v10.json",
+    "size": 631,
     "chain": [
       {
         "version": 5,
@@ -34,6 +34,11 @@
         "version": 9,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v9.json",
         "size": 665
+      },
+      {
+        "version": 10,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v10.json",
+        "size": 631
       }
     ],
     "announcement": "",
