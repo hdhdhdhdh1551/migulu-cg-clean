@@ -1,0 +1,18 @@
+{
+  "configVersion": 5,
+  "announcement": "必要热更新完成：这条公告和粉色强调色是全屏必要更新页下载的热更新包下发的，不用装新版。",
+  "announcementId": 3,
+  "games": {},
+  "speed": {},
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.net/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {}
+}
