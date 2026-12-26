@@ -6,9 +6,9 @@
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 23,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v23.json",
-    "size": 5602,
+    "mandatoryVersion": 24,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v24.json",
+    "size": 7128,
     "chain": [
       {
         "version": 5,
@@ -94,6 +94,11 @@
         "version": 23,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v23.json",
         "size": 5602
+      },
+      {
+        "version": 24,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v24.json",
+        "size": 7128
       }
     ],
     "announcement": "",
@@ -117,9 +122,9 @@
   "apkSha256": "effb4f19aa6daae34d3268dc7512a4963eb4632420b1108f2d5b7e1736da80de",
   "hotFull": {
     "mandatory": true,
-    "mandatoryVersion": 22,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v22.json",
-    "size": 6282,
+    "mandatoryVersion": 24,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v24.json",
+    "size": 7128,
     "chain": [
       {
         "version": 20,
@@ -134,6 +139,12 @@
         "size": 6282,
         "sha256": "0333eedfe99348375e5740ac50122420c407a2b464008c75f359381b345317f8",
         "sig": "4TBFmlMxFb2t7jRR1FIIkj9Rsk4pYTbjXRVHw0Tn1Hn/wr6ZOr7dghqEyM1x9zntOQZlzMbbpTD5De8hkAfnH2FXxXo8QnlLl+kugvC2IxxoquXW6c6cG4ld1b0/+prOW+378Ok5ZswvwJlfL9P5OTGKAsBvEIOLkxDA1E/DjXXyXh3gs/oGLEeAHy+V58hODRm+0kP8oQbybr6kIhDrPbWPVtgJ8UrxUnuTgEzX/gstkRONirY14iyWAUQOsDsUppvNq3POnJ+AP0gIrIC3gKEj/5/G4gKCMIoNHJepA9Fe4mfC7esb+/J57Ms0SweC5+gVxTKuYXX6SBw2TjHDog=="
+      },
+      {
+        "version": 24,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v24.json",
+        "size": 7128,
+        "sha256": "c18f8273b82cd219cc0eb76b15ec1835ba81429a6242139659efad0ccd2b509e"
       }
     ]
   }
