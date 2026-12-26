@@ -1,0 +1,62 @@
+CGImporter 邮箱验证码中转 — Netlify Functions 版部署说明
+（2026-12-26 备好代码，未注册账号、未部署）
+
+为什么换：Cloudflare workers.dev 大陆手机连不上。Netlify 默认域名
+*.netlify.app 大陆可达性待真机验证（部署后先用手机浏览器打开根路径，
+出 ok 再热更新切换；连不上就别切）。
+
+文件：
+- netlify.toml                  构建配置（functions 目录 + publish 占位）
+- package.json                  依赖 @netlify/blobs（验证码哈希/限频存储）
+- netlify/functions/email.mjs   函数本体：/、/email/send、/email/verify
+- public/index.html             静态占位（无站点内容）
+- .gitignore
+
+接口与 Cloudflare Worker 版完全一致，App 不用改：
+- GET  /              -> ok
+- POST /email/send    {email}      -> {ok:true} / 400 bad email /
+                                      429 too frequent / 502 email send failed(+detail) /
+                                      503 email channel not configured
+- POST /email/verify  {email,code} -> {ok:true, identity:"EMAIL-..."} /
+                                      400 code expired / 400 bad code
+限频同 Worker 版：同邮箱 60 秒 1 次、24 小时最多 10 次；
+同 IP 1 小时最多 20 次；验证码 10 分钟有效、一次性、错 5 次作废。
+存储从 Worker Cache API 换成 Netlify Blobs（强一致，比 Cache 更稳）；
+发信从 cloudflare:sockets 换成 Node 原生 tls 连 smtp.qq.com:465，
+AUTH LOGIN + 授权码，不用 nodemailer。
+
+部署步骤（账号注册/登录由用户本人或浏览器任务走安全流程，勿在聊天发密码）：
+1. 把本目录推到一个 GitHub 仓库（可新建私有仓，或放进现有仓子目录；
+   注意 migulu-cg-clean 是公开仓，代码本身无密钥可以放，但环境变量
+   绝不能进仓库）。
+2. Netlify 控制台 Add new site -> Import an existing project -> 选仓库；
+   若在子目录，Base directory 填该子目录；Build command 留空，
+   Publish directory 按 netlify.toml（public），Functions 自动识别。
+3. Site settings -> Environment variables 添加三个（值只填控制台）：
+   - SMTP_USER      = 发信 QQ 邮箱数字别名那个地址
+                      （英文别名 SMTP 认证会 535，2026-12-26 实测）
+   - SMTP_AUTH_CODE = QQ 邮箱 SMTP 授权码（当前有效那串；
+                      重新生成会作废旧码，Cloudflare 版会同时失效）
+   - ACCOUNT_SECRET = 必须与 Cloudflare Worker 版同一个值！
+                      换值 = 所有邮箱账号 identity 变化 = 旧云存档找不回。
+                      该值当初在 Cloudflare 控制台生成、未进聊天/文件；
+                      若取不回原值，只能新生成，并接受邮箱账号存档从零开始
+                      （邮箱登录刚开通、尚无存量时影响最小，切换前确认）。
+4. 部署完成后验证：
+   - 手机浏览器（大陆网络、关代理）打开 https://<站点>.netlify.app/
+     应显示 ok；连不上就停，不要热更新切换。
+   - POST /email/send 发到发信邮箱，应返回 {"ok":true} 且收到验证码邮件
+     （自发自收可能只进「已发送」、收件箱去重，换另一个邮箱收更准）。
+   - POST /email/verify 用收到的码，应返回 ok + identity；
+     再验一次同码应 code expired（一次性）。
+5. 验证全过后发强制热更新：只改 emailLogin.relayUrl 为
+   https://<站点>.netlify.app ，其余字段原样，大版本指针不动。
+   Cloudflare 版先保留不删，作回退。
+
+注意：
+- Netlify 免费额度：Functions 调用/带宽有月限，验证码量级够用；
+  Blobs 免费额度内。超额会停服，届时再迁。
+- *.netlify.app 大陆可达性没有保证，真机测过才算数；
+  若也被墙，下一步是自有域名（要真实姓名电话地址注册，用户已放弃免费域名）
+  或国内云函数（实名）。
+- 授权码/密钥不进 APK、热配置、仓库、聊天、日志；detail 只含 SMTP 阶段+返回码。

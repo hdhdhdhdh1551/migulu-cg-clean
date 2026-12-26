@@ -1,0 +1,10 @@
+# CGImporter 邮箱验证码中转（Netlify Functions）
+# 函数 netlify/functions/email.mjs 用 config.path 直接挂
+# /、/email/send、/email/verify，不需要 redirects。
+[build]
+  functions = "netlify/functions"
+  # 无静态站点；publish 指向空目录占位，避免构建报错
+  publish = "public"
+
+[functions]
+  node_bundler = "esbuild"
