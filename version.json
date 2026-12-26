@@ -6,9 +6,9 @@
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 50,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v50.json",
-    "size": 11469,
+    "mandatoryVersion": 51,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v51.json",
+    "size": 11516,
     "chain": [
       {
         "version": 5,
@@ -247,6 +247,12 @@
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v50.json",
         "size": 11469,
         "sha256": "b5eabae57ffab544b7ef36b339de8b00a075fba74d6ff0fb83f447768a581267"
+      },
+      {
+        "version": 51,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v51.json",
+        "size": 11516,
+        "sha256": "1d95f548eb386dfdb6e46dbea848cda693bbc2127af4c34d1668d5409b677b45"
       }
     ],
     "announcement": "",
@@ -270,9 +276,9 @@
   "apkSha256": "0c9b5f1ecc277593c5796629216927d004288dcdd82748c74dc33f640bb92674",
   "hotFull": {
     "mandatory": true,
-    "mandatoryVersion": 50,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v50.json",
-    "size": 11469,
+    "mandatoryVersion": 51,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v51.json",
+    "size": 11516,
     "chain": [
       {
         "version": 20,
@@ -441,8 +447,14 @@
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v50.json",
         "size": 11469,
         "sha256": "b5eabae57ffab544b7ef36b339de8b00a075fba74d6ff0fb83f447768a581267"
+      },
+      {
+        "version": 51,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v51.json",
+        "size": 11516,
+        "sha256": "1d95f548eb386dfdb6e46dbea848cda693bbc2127af4c34d1668d5409b677b45"
       }
     ]
   },
-  "revision": 2026122612
+  "revision": 2026122613
 }
