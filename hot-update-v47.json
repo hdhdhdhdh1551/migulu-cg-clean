@@ -1,0 +1,230 @@
+{
+  "configVersion": 47,
+  "announcement": "云存档账号登录来了：不用QQ、不用邮箱，自己起用户名+密码就是账号，一人一账号，换手机输同一账号就能读云存档。装设置里 2.1.16 后去底部云存档页登录/注册；旧邀请码存档可点「用旧邀请码存档继续」。",
+  "announcementId": 44,
+  "games": {
+    "amakano3": {
+      "baseHint": "请在 AstroBox 把甜蜜女友3更新到最新版（当前 1.0.41），并在手环上打开一次后重试。不要安装旧版本。 导入失败配套教程：1 先在 AstroBox 把游戏更新到最新版，不要装旧版，更新后在手环上打开一次游戏再导入；2 重启手环，导入时开屏幕常亮，手机别锁屏；3 速度用均衡模式，狂暴/激进容易断；4 检查蓝牙连接和手环剩余空间，空间不足先清缓存；5 不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。反馈问题：设置→运行日志→复制全部，粘贴发群里。",
+      "hidden": false
+    },
+    "cafestella": {
+      "baseHint": "请在 AstroBox 把星光咖啡馆与死神之蝶更新到最新版（当前 1.2.9），并在手环上打开一次后重试。不要安装旧版本。 导入失败配套教程：1 先在 AstroBox 把游戏更新到最新版，不要装旧版，更新后在手环上打开一次游戏再导入；2 重启手环，导入时开屏幕常亮，手机别锁屏；3 速度用均衡模式，狂暴/激进容易断；4 检查蓝牙连接和手环剩余空间，空间不足先清缓存；5 不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。反馈问题：设置→运行日志→复制全部，粘贴发群里。",
+      "hidden": false,
+      "title": "星光咖啡馆与死神之蝶"
+    },
+    "hamidashi": {
+      "baseHint": "请在 AstroBox 把常轨脱离Creative更新到最新版（当前 1.0.19），并在手环上打开一次后重试。不要安装旧版本。 导入失败配套教程：1 先在 AstroBox 把游戏更新到最新版，不要装旧版，更新后在手环上打开一次游戏再导入；2 重启手环，导入时开屏幕常亮，手机别锁屏；3 速度用均衡模式，狂暴/激进容易断；4 检查蓝牙连接和手环剩余空间，空间不足先清缓存；5 不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。反馈问题：设置→运行日志→复制全部，粘贴发群里。",
+      "hidden": false
+    },
+    "riddlejoker": {
+      "baseHint": "请在 AstroBox 把谜语小丑更新到最新版（当前 1.0.51），并在手环上打开一次后重试。不要安装旧版本。 导入失败配套教程：1 先在 AstroBox 把游戏更新到最新版，不要装旧版，更新后在手环上打开一次游戏再导入；2 重启手环，导入时开屏幕常亮，手机别锁屏；3 速度用均衡模式，狂暴/激进容易断；4 检查蓝牙连接和手环剩余空间，空间不足先清缓存；5 不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。反馈问题：设置→运行日志→复制全部，粘贴发群里。",
+      "hidden": false
+    },
+    "shinaiyuri": {
+      "baseHint": "请在 AstroBox 把真爱百合更新到最新版（当前 1.0.27），并在手环上打开一次后重试。不要安装旧版本。 导入失败配套教程：1 先在 AstroBox 把游戏更新到最新版，不要装旧版，更新后在手环上打开一次游戏再导入；2 重启手环，导入时开屏幕常亮，手机别锁屏；3 速度用均衡模式，狂暴/激进容易断；4 检查蓝牙连接和手环剩余空间，空间不足先清缓存；5 不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。反馈问题：设置→运行日志→复制全部，粘贴发群里。",
+      "hidden": false
+    },
+    "subahibi": {
+      "baseHint": "请在 AstroBox 把素晴日更新到最新版（当前 1.0.7），并在手环上打开一次后重试。不要安装旧版本。 导入失败配套教程：1 先在 AstroBox 把游戏更新到最新版，不要装旧版，更新后在手环上打开一次游戏再导入；2 重启手环，导入时开屏幕常亮，手机别锁屏；3 速度用均衡模式，狂暴/激进容易断；4 检查蓝牙连接和手环剩余空间，空间不足先清缓存；5 不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。反馈问题：设置→运行日志→复制全部，粘贴发群里。",
+      "hidden": false
+    }
+  },
+  "speed": {
+    "windowCap": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "ackEvery": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "ackMs": [
+      300,
+      200,
+      200,
+      200
+    ],
+    "chunkCap": [
+      4500,
+      9000,
+      9000,
+      9000
+    ],
+    "loopSleepMs": [
+      120,
+      60,
+      25,
+      25
+    ],
+    "prefetch": [
+      3,
+      6,
+      6,
+      6
+    ]
+  },
+  "downloadMirrors": [
+    "https://gh-proxy.com/",
+    "https://ghproxy.vip/",
+    "https://gh.idayer.com/",
+    "https://gh-proxy.cn/",
+    "https://gh.ddlc.top/",
+    "https://gh-proxy.org/",
+    "https://cors.isteed.cc/"
+  ],
+  "cgTag": "v1",
+  "theme": {
+    "accentDark": "#FF7BAC",
+    "accentLight": "#E85D8A",
+    "aurora": []
+  },
+  "texts": {
+    "homeTitle": "游戏",
+    "allGamesTitle": "全部游戏",
+    "featuredTitle": "精选",
+    "homeChip": "2,999 张 CG",
+    "networkTitle": "网络镜像",
+    "networkSub": "自动：多镜像竞速选最快；手动：所选镜像优先，失败自动换其它镜像兜底。",
+    "pendingTitle": "待同步",
+    "searchHint": "搜游戏名或图包名，如「妃爱线」",
+    "setupBanner": "设置未完成，去完成设置 ›",
+    "link_site": "下载站（全部游戏）",
+    "link_lanzou": "蓝奏云下载导入器（密码 0721）",
+    "link_cloudsave_fix": "云存档账号登录版 2.1.16（可选装）"
+  },
+  "mandatorySpinner": true,
+  "cgMirrors": [
+    "https://gitee.com/dengwoshuagemeigulu/migulu-cg-clean/raw/master/{game}/{path}",
+    "https://fastly.jsdelivr.net/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://cdn.jsdelivr.net/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://jsd.onmicrosoft.cn/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://cdn.jsdmirror.com/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://cdn.jsdmirror.cn/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://gcore.jsdelivr.net/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://testingcf.jsdelivr.net/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://jsdelivr.b-cdn.net/gh/hdhdhdhdh1551/migulu-cg-clean@{tag}/{game}/{path}",
+    "https://gh.idayer.com/https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://gh.ddlc.top/https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://gh-proxy.cn/https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://gh-proxy.org/https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://cors.isteed.cc/https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}",
+    "https://cdn.statically.io/gh/hdhdhdhdh1551/migulu-cg-clean/{tag}/{game}/{path}"
+  ],
+  "minAppCode": 52,
+  "ui": {
+    "bottomBarAlpha": 1.0,
+    "bottomBarMargin": 14,
+    "bottomContainerAlpha": 0.92,
+    "bottomBlur": 8
+  },
+  "pages": [
+    {
+      "id": "help",
+      "title": "导入教程",
+      "icon": "📖",
+      "tab": false,
+      "blocks": [
+        {
+          "type": "title",
+          "text": "导入前准备"
+        },
+        {
+          "type": "card",
+          "text": "1. 在 AstroBox 把游戏更新到最新版，不要装旧版；更新后在手环上打开一次游戏。\n2. 重启手环，导入时开屏幕常亮，手机别锁屏。\n3. 速度用均衡模式，狂暴/激进容易断连。"
+        },
+        {
+          "type": "title",
+          "text": "开始导入"
+        },
+        {
+          "type": "text",
+          "text": "选游戏→点导入，软件会自动跳到手环的导入页。进度在灵动岛/流体云上看，锁屏也能看。导入中不要关蓝牙、不要杀软件后台。"
+        },
+        {
+          "type": "title",
+          "text": "导入失败怎么办"
+        },
+        {
+          "type": "card",
+          "text": "先看是不是旧版游戏或没在手环打开过；检查蓝牙连接和手环剩余空间，空间不足先清缓存；换均衡模式重试，断点会续传不用重头来。\n不要卸载游戏，卸载会丢存档和已导入 CG，覆盖更新即可。"
+        },
+        {
+          "type": "title",
+          "text": "反馈问题"
+        },
+        {
+          "type": "text",
+          "text": "设置→运行日志→复制全部，粘贴到 QQ 群 590248751，并说明手环型号和卡在哪一步。"
+        },
+        {
+          "type": "divider",
+          "text": ""
+        },
+        {
+          "type": "link",
+          "text": "下载站（全部游戏）",
+          "url": "https://hdhdhdhdh1551.github.io/migulu-games/"
+        },
+        {
+          "type": "link",
+          "text": "蓝奏云下载导入器（密码 0721）",
+          "url": "https://wwbte.lanzoup.com/i8u9o4ku3o0h"
+        }
+      ]
+    }
+  ],
+  "features": {
+    "homeSearch": true,
+    "homeFeatured": true,
+    "homePendingShelf": true,
+    "homeSyncedShelf": true,
+    "homeAllGames": true,
+    "homeSetupBanner": true,
+    "betaCancelButton": true
+  },
+  "links": {
+    "site": "https://hdhdhdhdh1551.github.io/migulu-games/",
+    "lanzou": "https://wwbte.lanzoup.com/i8u9o4ku3o0h",
+    "cloudsave_fix": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.16.apk"
+  },
+  "betaInviteCodes": [
+    "MIGULU-BETA-27QUYCBK",
+    "MIGULU-BETA-CAZQRM62",
+    "MIGULU-BETA-SMBTX36A",
+    "MIGULU-BETA-2ESG8YJU",
+    "MIGULU-BETA-679CHS5J",
+    "MIGULU-BETA-4NDV6TBK",
+    "MIGULU-BETA-L88LR7CB",
+    "MIGULU-BETA-KW34R44V",
+    "MIGULU-BETA-QUXWR4PV",
+    "MIGULU-BETA-GAJ566JM",
+    "MIGULU-BETA-HHPG8T6Q"
+  ],
+  "cloudSaveGithub": {
+    "relayUrl": "",
+    "repo": "hdhdhdhdh1551/migulu-cloudsave",
+    "giteeRepo": "dengwoshuagemeigulu/migulu-cloudsave"
+  },
+  "sync": {
+    "sessionTimeoutMs": 20000,
+    "nonceTimeoutMs": 15000,
+    "confirmTimeoutMs": 15000,
+    "storageTimeoutMs": 20000,
+    "installedTimeoutMs": 20000,
+    "helloWaitMs": 2000,
+    "helloRelaunchMs": 4000,
+    "helloDeadlineMs": 60000
+  },
+  "betaUsedCodes": [],
+  "accountLogin": {
+    "enabled": true,
+    "type": "username-password",
+    "note": "自建账号，用户名+密码对应云存档，不用QQ互联"
+  }
+}
