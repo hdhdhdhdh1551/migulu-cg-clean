@@ -1,13 +1,13 @@
 {
   "versionName": "2.1.7",
   "versionCode": 59,
-  "downloadUrl": "https://gitee.com/dengwoshuagemeigulu/migulu-cg-clean/raw/master/releases/CGImporter_2.1.7.apk",
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.7.apk",
   "notes": "强制更新 2.1.7：全部走最优节点竞速，检查更新、热更新、大版本下载、图包下载 Gitee+16 节点谁快用谁。覆盖安装不丢数据。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
     "mandatoryVersion": 32,
-    "url": "https://gitee.com/dengwoshuagemeigulu/migulu-cg-clean/raw/master/hot-update-v32.json",
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v32.json",
     "size": 7980,
     "chain": [
       {
@@ -137,7 +137,7 @@
       },
       {
         "version": 32,
-        "url": "https://gitee.com/dengwoshuagemeigulu/migulu-cg-clean/raw/master/hot-update-v32.json",
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v32.json",
         "size": 7980
       }
     ],
@@ -163,7 +163,7 @@
   "hotFull": {
     "mandatory": true,
     "mandatoryVersion": 32,
-    "url": "https://gitee.com/dengwoshuagemeigulu/migulu-cg-clean/raw/master/hot-update-v32.json",
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v32.json",
     "size": 7980,
     "chain": [
       {
@@ -223,7 +223,7 @@
       },
       {
         "version": 32,
-        "url": "https://gitee.com/dengwoshuagemeigulu/migulu-cg-clean/raw/master/hot-update-v32.json",
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v32.json",
         "size": 7980
       }
     ]
