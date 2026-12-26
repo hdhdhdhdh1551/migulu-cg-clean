@@ -1,14 +1,14 @@
 {
-  "versionName": "2.0.19",
-  "versionCode": 47,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.0.19.apk",
-  "notes": "强制热更新 v18：下载数据国内多镜像兜底（逐个验真），保持同步修复，不弹安装。",
+  "versionName": "2.1.0",
+  "versionCode": 52,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.0.apk",
+  "notes": "大版本 2.1.0 强制更新：所有人必须更新，装好后以后全部走热更新。覆盖安装不丢数据。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 18,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v18.json",
-    "size": 5934,
+    "mandatoryVersion": 19,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v19.json",
+    "size": 6308,
     "chain": [
       {
         "version": 5,
@@ -79,6 +79,11 @@
         "version": 18,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v18.json",
         "size": 5934
+      },
+      {
+        "version": 19,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v19.json",
+        "size": 6308
       }
     ],
     "announcement": "",
@@ -96,5 +101,23 @@
       "aurora": []
     },
     "texts": {}
+  },
+  "minVersionCode": 52,
+  "apkSize": 40249317,
+  "apkSha256": "64e83eb17e2ea48320ec0dc8e2c3ebd15c2b1251c262f558093dc52028e94100",
+  "hotFull": {
+    "mandatory": true,
+    "mandatoryVersion": 20,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v20.json",
+    "size": 6203,
+    "chain": [
+      {
+        "version": 20,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v20.json",
+        "size": 6203,
+        "sha256": "a7cf3f028f08302d74c4cb285319e3a807814c8af8cecda9783675186322b006",
+        "sig": "2Wqw0CYgOBgda04of9z77xRlXwvcNDeWJ2Dntb8Gyn5iYMhSAynoTA2/V+LJUbinf5V7NHPlrya28Wlon1cXF7DmpgBWUBzn2sMQveUxw4KDAekHMiNODwvNOO9vB4fdlRPX/wBStaFiqbY3b636q/SaboJxrG+NXCk/saZz2OeGd9vy+d0yUR77bJTka9IcOAJgs81F8baJY0FaLHAiASqzv6056MUcl8jdvR5xF8C45JLpRUSCEhutmU83UMZHm0cbpQsu1tyMLf5u2g9pcU99Id84qHpDpo4NwEhzktAajG5DQb3FiYnwtzIVzuJthBl1OIcvDHR/zBIW73DbDQ=="
+      }
+    ]
   }
 }
