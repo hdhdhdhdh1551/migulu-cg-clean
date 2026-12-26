@@ -1,14 +1,14 @@
 {
-  "versionName": "2.1.9",
-  "versionCode": 61,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.9.apk",
-  "notes": "强制更新 2.1.9：云存档双存 GitHub+Gitee 私有仓，可取消 Beta 测试。覆盖安装不丢数据。",
+  "versionName": "2.1.10",
+  "versionCode": 62,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.10.apk",
+  "notes": "修复大版本更新校验失败：重试重拉最新指针、逐源校验换源、revision 防旧缓存指针。云存档双存 GitHub+Gitee，Beta 邀请码，设置/云存档页可取消 Beta。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 40,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v40.json",
-    "size": 8847,
+    "mandatoryVersion": 41,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v41.json",
+    "size": 10339,
     "chain": [
       {
         "version": 5,
@@ -187,6 +187,12 @@
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v40.json",
         "size": 8847,
         "sha256": "c10b9b559eb2840b0d5e8133f944a5d744df07ea3ad50122f5bb44867e7875ec"
+      },
+      {
+        "version": 41,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v41.json",
+        "size": 10339,
+        "sha256": "97372c06bc847377a34eff0d8e1b6d86db0089dabfa80e0fb20a8fb33f913a02"
       }
     ],
     "announcement": "",
@@ -205,14 +211,14 @@
     },
     "texts": {}
   },
-  "minVersionCode": 61,
-  "apkSize": 40466594,
-  "apkSha256": "82641cf12766738133e3cc56dc76e42ade94b9961b8af72c73da1849ce07013c",
+  "minVersionCode": 62,
+  "apkSize": 40466604,
+  "apkSha256": "e415d31fc82e64e103fe79a4986f09d31cc894f9f96fa83bd1ee3b6056fa0160",
   "hotFull": {
     "mandatory": true,
-    "mandatoryVersion": 40,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v40.json",
-    "size": 8847,
+    "mandatoryVersion": 41,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v41.json",
+    "size": 10339,
     "chain": [
       {
         "version": 20,
@@ -321,7 +327,14 @@
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v40.json",
         "size": 8847,
         "sha256": "c10b9b559eb2840b0d5e8133f944a5d744df07ea3ad50122f5bb44867e7875ec"
+      },
+      {
+        "version": 41,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v41.json",
+        "size": 10339,
+        "sha256": "97372c06bc847377a34eff0d8e1b6d86db0089dabfa80e0fb20a8fb33f913a02"
       }
     ]
-  }
+  },
+  "revision": 2026122602
 }
