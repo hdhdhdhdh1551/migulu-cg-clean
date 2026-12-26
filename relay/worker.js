@@ -62,7 +62,12 @@ export default {
         try { await smtpSend(env, email, code); }
         catch (e) {
           const r2 = await load(); if (r2) { r2.h = null; await store(r2); }
-          return json({error:"email send failed"},502);
+          // detail 只含 SMTP 阶段名+返回码（如 "smtp auth-code 535"），
+          // 绝不含授权码/账号；非预期错误一律归一化，不回显原文。
+          const m = String(e && e.message || "").match(
+            /^smtp (greeting|ehlo|auth|auth-user|auth-code|mail|rcpt|data|body|quit|connect) (\d{3}|closed|timeout)$/);
+          return json({error:"email send failed",
+            detail: m ? m[0] : "smtp unknown"},502);
         }
         return json({ok:true});
       }
@@ -185,7 +190,7 @@ async function smtpSend(env, to, code) {
   const writer = socket.writable.getWriter();
   const reader = socket.readable.getReader();
   const enc = new TextEncoder(), dec = new TextDecoder();
-  let buf = "";
+  let buf = "", stage = "connect";
   async function readReply() {
     for (;;) {
       const lines = buf.split("\r\n");
@@ -194,25 +199,27 @@ async function smtpSend(env, to, code) {
         if (m) { buf = lines.slice(i + 1).join("\r\n"); return Number(m[1]); }
       }
       const {value, done} = await reader.read();
-      if (done) throw new Error("smtp closed");
+      if (done) throw new Error("smtp " + stage + " closed");
       buf += dec.decode(value, {stream: true});
     }
   }
-  async function cmd(line, expect) {
+  async function cmd(line, expect, name) {
+    stage = name;
     if (line) await writer.write(enc.encode(line + "\r\n"));
     const c = await readReply();
-    if (expect && !expect.includes(c)) throw new Error("smtp " + c);
+    if (expect && !expect.includes(c))
+      throw new Error("smtp " + stage + " " + c);
     return c;
   }
   const work = (async () => {
-    await cmd(null, [220]);
-    await cmd("EHLO cgimporter.local", [250]);
-    await cmd("AUTH LOGIN", [334]);
-    await cmd(btoa(env.SMTP_USER), [334]);
-    await cmd(btoa(env.SMTP_AUTH_CODE), [235]);
-    await cmd("MAIL FROM:<" + env.SMTP_USER + ">", [250]);
-    await cmd("RCPT TO:<" + to + ">", [250, 251]);
-    await cmd("DATA", [354]);
+    await cmd(null, [220], "greeting");
+    await cmd("EHLO cgimporter.local", [250], "ehlo");
+    await cmd("AUTH LOGIN", [334], "auth");
+    await cmd(btoa(env.SMTP_USER), [334], "auth-user");
+    await cmd(btoa(env.SMTP_AUTH_CODE), [235], "auth-code");
+    await cmd("MAIL FROM:<" + env.SMTP_USER + ">", [250], "mail");
+    await cmd("RCPT TO:<" + to + ">", [250, 251], "rcpt");
+    await cmd("DATA", [354], "data");
     const subject = "=?UTF-8?B?" +
       btoa(unescape(encodeURIComponent("CGImporter 云存档验证码"))) + "?=";
     const text = "你的 CGImporter 云存档验证码是：" + code +
@@ -221,12 +228,13 @@ async function smtpSend(env, to, code) {
       ">\r\nSubject: " + subject +
       "\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n" +
       text.replace(/\r\n\./g, "\r\n..") + "\r\n.";
-    await cmd(msg, [250]);
-    try { await cmd("QUIT", [221]); } catch (e) {}
+    await cmd(msg, [250], "body");
+    try { await cmd("QUIT", [221], "quit"); } catch (e) {}
   })();
   try {
     await Promise.race([work,
-      new Promise((_, rej) => setTimeout(() => rej(new Error("smtp timeout")), 20000))]);
+      new Promise((_, rej) => setTimeout(
+        () => rej(new Error("smtp " + stage + " timeout")), 20000))]);
   } finally {
     try { await writer.close(); } catch (e) {}
     try { socket.close(); } catch (e) {}
