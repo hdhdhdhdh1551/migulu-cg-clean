@@ -206,8 +206,8 @@
     "texts": {}
   },
   "minVersionCode": 61,
-  "apkSize": 40466600,
-  "apkSha256": "9a33499b6c1f1e065b4e544b73817d9e092d2362769a821629e5523d69696bb0",
+  "apkSize": 40466594,
+  "apkSha256": "82641cf12766738133e3cc56dc76e42ade94b9961b8af72c73da1849ce07013c",
   "hotFull": {
     "mandatory": true,
     "mandatoryVersion": 40,
