@@ -6,9 +6,9 @@
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 35,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v35.json",
-    "size": 8519,
+    "mandatoryVersion": 36,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v36.json",
+    "size": 10926,
     "chain": [
       {
         "version": 5,
@@ -157,6 +157,12 @@
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v35.json",
         "size": 8519,
         "sha256": "d52331839036c7e02883e5f0cfe9d2c16086910d99b70463fd04af56bf95450a"
+      },
+      {
+        "version": 36,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v36.json",
+        "size": 10926,
+        "sha256": "55afa8aeff5f63846650fea3fc4293ac2a9494f4bb5bed45267bd90407ae7fe8"
       }
     ],
     "announcement": "",
@@ -180,9 +186,9 @@
   "apkSha256": "bc59f5dde399b624802b0c5f0e62bf5e3d713234eb8683fe5ea995af3f19b576",
   "hotFull": {
     "mandatory": true,
-    "mandatoryVersion": 35,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v35.json",
-    "size": 8519,
+    "mandatoryVersion": 36,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v36.json",
+    "size": 10926,
     "chain": [
       {
         "version": 20,
@@ -261,6 +267,12 @@
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v35.json",
         "size": 8519,
         "sha256": "d52331839036c7e02883e5f0cfe9d2c16086910d99b70463fd04af56bf95450a"
+      },
+      {
+        "version": 36,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v36.json",
+        "size": 10926,
+        "sha256": "55afa8aeff5f63846650fea3fc4293ac2a9494f4bb5bed45267bd90407ae7fe8"
       }
     ]
   }
