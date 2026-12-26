@@ -1,8 +1,8 @@
 {
-  "versionName": "2.1.4",
-  "versionCode": 56,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.4.apk",
-  "notes": "强制更新 2.1.4：底部栏改回不透明玻璃（容器透明度/模糊已做成热更新字段）。覆盖安装不丢数据。",
+  "versionName": "2.1.5",
+  "versionCode": 57,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.5.apk",
+  "notes": "强制更新 2.1.5：首页回退以前简洁六卡布局，删搜索/精选/待同步/设置未完成条。覆盖安装不丢数据。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
@@ -142,9 +142,9 @@
     },
     "texts": {}
   },
-  "minVersionCode": 56,
+  "minVersionCode": 57,
   "apkSize": 40265701,
-  "apkSha256": "b0508f62b2cd5ea0557ae226f3b423a059b999ee55b8d05c05e0f04d39fdc45f",
+  "apkSha256": "406115d9d91e3c9789d68f04625570f4614c05eaae69aec659a19e7f9dc90854",
   "hotFull": {
     "mandatory": true,
     "mandatoryVersion": 29,
