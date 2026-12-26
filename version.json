@@ -1,14 +1,14 @@
 {
-  "versionName": "2.1.5",
-  "versionCode": 57,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.5.apk",
-  "notes": "强制更新 2.1.5：首页回退以前简洁六卡布局，删搜索/精选/待同步/设置未完成条。覆盖安装不丢数据。",
+  "versionName": "2.1.6",
+  "versionCode": 58,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.6.apk",
+  "notes": "强制更新 2.1.6：首页精选推荐已恢复，搜索、精选横幅、待同步货架、全部游戏都回来了。覆盖安装不丢数据。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 29,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v29.json",
-    "size": 7451,
+    "mandatoryVersion": 30,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v30.json",
+    "size": 7831,
     "chain": [
       {
         "version": 5,
@@ -124,6 +124,11 @@
         "version": 29,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v29.json",
         "size": 7451
+      },
+      {
+        "version": 30,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v30.json",
+        "size": 7831
       }
     ],
     "announcement": "",
@@ -142,14 +147,14 @@
     },
     "texts": {}
   },
-  "minVersionCode": 57,
+  "minVersionCode": 58,
   "apkSize": 40265701,
-  "apkSha256": "406115d9d91e3c9789d68f04625570f4614c05eaae69aec659a19e7f9dc90854",
+  "apkSha256": "d7593dcbb1d8bf21502830dcc0ddaa1245c552633d369120dd3fb0ea52d2a345",
   "hotFull": {
     "mandatory": true,
-    "mandatoryVersion": 29,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v29.json",
-    "size": 7451,
+    "mandatoryVersion": 30,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v30.json",
+    "size": 7831,
     "chain": [
       {
         "version": 20,
@@ -195,6 +200,11 @@
         "version": 29,
         "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v29.json",
         "size": 7451
+      },
+      {
+        "version": 30,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v30.json",
+        "size": 7831
       }
     ]
   }
