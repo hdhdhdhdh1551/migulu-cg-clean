@@ -6,15 +6,15 @@
   "hot": {
     "configVersion": 4,
     "mandatory": true,
-    "mandatoryVersion": 55,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v55.zip",
-    "size": 9754417,
+    "mandatoryVersion": 56,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v56.zip",
+    "size": 9754819,
     "chain": [
       {
-        "version": 55,
-        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v55.zip",
-        "size": 9754417,
-        "sha256": "0551ad3a71654bce82bcc534c5d36574d449bd7e5c986b627eb0951ff3da3ea7"
+        "version": 56,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v56.zip",
+        "size": 9754819,
+        "sha256": "e35015d9241a5fe8c0c90e9aa1b37b300395fba9139ace013d9569b975a3de83"
       }
     ],
     "announcement": "",
@@ -23,7 +23,12 @@
     "speed": {},
     "downloadMirrors": [
       "https://gh-proxy.com/",
-      "https://ghproxy.net/"
+      "https://gh-proxy.cn/",
+      "https://gh-proxy.org/",
+      "https://cors.isteed.cc/",
+      "https://ghproxy.vip/",
+      "https://gh.idayer.com/",
+      "https://gh.ddlc.top/"
     ],
     "cgTag": "v1",
     "theme": {
@@ -38,17 +43,17 @@
   "apkSha256": "3a6d8e54db2fecee8318449d4dfd9669760f25789b1a633dafdd8edc4ebb5daa",
   "hotFull": {
     "mandatory": true,
-    "mandatoryVersion": 55,
-    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v55.zip",
-    "size": 9754417,
+    "mandatoryVersion": 56,
+    "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v56.zip",
+    "size": 9754819,
     "chain": [
       {
-        "version": 55,
-        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v55.zip",
-        "size": 9754417,
-        "sha256": "0551ad3a71654bce82bcc534c5d36574d449bd7e5c986b627eb0951ff3da3ea7"
+        "version": 56,
+        "url": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/hot-update-v56.zip",
+        "size": 9754819,
+        "sha256": "e35015d9241a5fe8c0c90e9aa1b37b300395fba9139ace013d9569b975a3de83"
       }
     ]
   },
-  "revision": 2026122618
+  "revision": 2026122619
 }
