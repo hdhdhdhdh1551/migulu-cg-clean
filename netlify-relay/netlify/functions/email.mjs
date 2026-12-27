@@ -46,7 +46,8 @@ export default async (req, context) => {
   if (!env.SMTP_USER || !env.SMTP_AUTH_CODE || !env.ACCOUNT_SECRET)
     return json({ error: "email channel not configured" }, 503);
 
-  const store = getStore("email-codes");
+  // 强一致：默认最终一致时更新要 60 秒才传播，刚发的验证码校验会读到旧哈希报不对
+  const store = getStore({ name: "email-codes", consistency: "strong" });
   const key = "email/" + sha256(email);
   const codeHash = (code) =>
     sha256(env.ACCOUNT_SECRET + ":email:" + email + ":" + code);
@@ -170,7 +171,7 @@ async function saveApi(pathname, body) {
   const gameId = String(body?.gameId || "");
   if (!SAVE_GAMES.includes(gameId)) return json({ error: "bad game" }, 400);
 
-  const store = getStore("cloud-saves");
+  const store = getStore({ name: "cloud-saves", consistency: "strong" });
   const dir = sha256(expect) + "/" + gameId;
   const indexKey = dir + "/index.json";
   const loadIndex = async () => {
