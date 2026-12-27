@@ -21,6 +21,7 @@
 // 发信：原生 tls 连 smtp.qq.com:465 隐式 TLS，AUTH LOGIN + 授权码，
 // 不依赖 nodemailer。错误 detail 只含 SMTP 阶段名+返回码，不含账号/授权码。
 import tls from "node:tls";
+import net from "node:net";
 import crypto from "node:crypto";
 import { getStore } from "@netlify/blobs";
 
@@ -36,6 +37,8 @@ export default async (req, context) => {
   if (req.method !== "POST") return new Response("ok");
   const body = await req.json().catch(() => null);
   if (url.pathname.startsWith("/save/")) return saveApi(url.pathname, body);
+  if (["/save", "/list", "/load"].includes(url.pathname))
+    return legacySaveApi(url.pathname, body);
   const action = url.pathname.endsWith("/verify") ? "verify" : "send";
 
   const email = String(body?.email || "").replace(/[\s　]/g, "").toLowerCase();
@@ -146,7 +149,7 @@ export default async (req, context) => {
 // 路径：/email/send、/email/verify、/save/upload、/save/list、/save/download，
 // 根路径作连通性测试。
 export const config = {
-  path: ["/", "/email/send", "/email/verify", "/save/upload", "/save/list", "/save/download"],
+  path: ["/", "/email/send", "/email/verify", "/save/upload", "/save/list", "/save/download", "/save", "/list", "/load"],
 };
 
 // ---- 云存档存储（AB 插件 / 手机版共用，密文落 Netlify Blobs）----
@@ -216,6 +219,160 @@ async function saveApi(pathname, body) {
   }
 
   return json({ error: "bad path" }, 404);
+}
+
+// ---- 手机版兼容层（热更新把 cloudSaveGithub.relayUrl 指到本中转即互通）----
+// 手机版旧协议：POST /save {inviteCode:identity,gameId,name,content:明文JSON}
+//               POST /list {inviteCode,gameId} -> [{name,size}]
+//               POST /load {inviteCode,gameId,name} -> 明文JSON
+// 这里把明文按手机版同算法 AES-GCM 加密成 MIGULU1: 存进与插件相同的
+// Blobs 目录 sha256(identity)/gameId，插件 /save/list 立刻能看到；
+// 插件上传的密文手机版 /list /load 也能读。identity 本身是长随机串，
+// 知道它才进得来（与旧 MQTT 通道同一信任模型）。
+// 旧 MQTT retained 存档首次 /list 时自动迁移进 Blobs（密文原样搬，
+// 同密钥同格式），迁移标记落盘后不再连 MQTT。
+function saveKey(identity) {
+  return crypto.createHash("sha256")
+    .update("migulu-cloudsave:" + identity.trim().toUpperCase()).digest();
+}
+function encryptSave(identity, plain) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", saveKey(identity), iv);
+  const ct = Buffer.concat([c.update(plain, "utf8"), c.final()]);
+  return "MIGULU1:" + Buffer.concat([iv, ct, c.getAuthTag()]).toString("base64");
+}
+function decryptSave(identity, data) {
+  const raw = Buffer.from(String(data).slice(8), "base64");
+  const d = crypto.createDecipheriv("aes-256-gcm", saveKey(identity), raw.subarray(0, 12));
+  d.setAuthTag(raw.subarray(raw.length - 16));
+  return Buffer.concat([d.update(raw.subarray(12, raw.length - 16)), d.final()]).toString("utf8");
+}
+// 最小 MQTT 3.1.1 订阅客户端：收 retained 消息（旧手机版存档通道）
+function mqttCollect(filter, waitMs = 4500) {
+  const brokers = ["broker.emqx.io", "broker.hivemq.com", "test.mosquitto.org"];
+  const attempt = (host) => new Promise((resolve, reject) => {
+    const sock = net.connect(1883, host);
+    const got = new Map();
+    let buf = Buffer.alloc(0), done = false, timer = null, idle = null;
+    const finish = (err) => {
+      if (done) return; done = true;
+      clearTimeout(timer); clearTimeout(idle);
+      try { sock.destroy(); } catch {}
+      err ? reject(err) : resolve(got);
+    };
+    timer = setTimeout(() => finish(got.size ? null : new Error("mqtt timeout")), waitMs);
+    sock.on("error", (e) => finish(got.size ? null : e));
+    const send = (type, payload) => {
+      let n = payload.length; const head = [type];
+      do { let b = n % 128; n = Math.floor(n / 128); if (n > 0) b |= 128; head.push(b); } while (n > 0);
+      sock.write(Buffer.concat([Buffer.from(head), payload]));
+    };
+    const str = (s) => { const b = Buffer.from(s); return Buffer.concat([Buffer.from([b.length >> 8, b.length & 255]), b]); };
+    sock.on("connect", () => {
+      const cid = "migulu-mig-" + Date.now().toString(36);
+      send(0x10, Buffer.concat([str("MQTT"), Buffer.from([4, 2, 0, 60]), str(cid)]));
+    });
+    let subscribed = false;
+    sock.on("data", (chunk) => {
+      buf = Buffer.concat([buf, chunk]);
+      for (;;) {
+        if (buf.length < 2) return;
+        let len = 0, mult = 1, i = 1, b;
+        do { if (i >= buf.length) return; b = buf[i++]; len += (b & 127) * mult; mult *= 128; } while (b & 128);
+        if (buf.length < i + len) return;
+        const type = buf[0], body = buf.subarray(i, i + len);
+        buf = buf.subarray(i + len);
+        if ((type & 0xf0) === 0x20) { // CONNACK -> SUBSCRIBE
+          if (body[1] !== 0) return finish(new Error("mqtt refused"));
+          send(0x82, Buffer.concat([Buffer.from([0, 1]), str(filter), Buffer.from([1])]));
+          subscribed = true;
+          idle = setTimeout(() => finish(null), 2200);
+        } else if ((type & 0xf0) === 0x30 && body.length > 2) { // PUBLISH
+          const tl = (body[0] << 8) | body[1];
+          const topic = body.subarray(2, 2 + tl).toString();
+          const off = 2 + tl + (((type >> 1) & 3) > 0 ? 2 : 0);
+          const payload = body.subarray(off).toString();
+          if (payload) got.set(topic, payload); else got.delete(topic);
+          clearTimeout(idle); idle = setTimeout(() => finish(null), 1500);
+        }
+      }
+    });
+  });
+  return (async () => {
+    let last;
+    for (const h of brokers) {
+      try { const g = await attempt(h); if (g.size) return g; last = new Error("empty"); }
+      catch (e) { last = e; }
+    }
+    throw last || new Error("mqtt empty");
+  })();
+}
+async function legacySaveApi(pathname, body) {
+  const identity = String(body?.inviteCode || "").trim();
+  const gameId = String(body?.gameId || "");
+  if (!/^(EMAIL|ACCT)-[0-9A-Fa-f]{32,}$/.test(identity))
+    return json({ error: "bad identity" }, 401);
+  if (!SAVE_GAMES.includes(gameId)) return json({ error: "bad game" }, 400);
+  const store = getStore({ name: "cloud-saves", consistency: "strong" });
+  const dir = sha256(identity) + "/" + gameId;
+  const indexKey = dir + "/index.json";
+  const loadIndex = async () => {
+    try { const v = await store.get(indexKey, { type: "json" }); return Array.isArray(v) ? v : []; }
+    catch { return []; }
+  };
+  // 旧 MQTT 存档迁移（每账号每游戏只跑一次，失败下次重试）
+  const migrate = async (items) => {
+    const marker = dir + "/migrated.json";
+    try { if (await store.get(marker, { type: "json" })) return items; } catch {}
+    try {
+      const inviteDir = sha256(identity.trim().toUpperCase());
+      const got = await mqttCollect(`migulu/cloudsave/v1/${inviteDir}/${gameId}/#`);
+      const names = new Set(items.map((i) => i.name));
+      for (const [topic, payload] of got) {
+        const name = topic.slice(topic.lastIndexOf("/") + 1);
+        if (!name.endsWith(".json") || names.has(name)) continue;
+        if (!payload.startsWith("MIGULU1:")) continue;
+        try { decryptSave(identity, payload); } catch { continue; }
+        await store.set(dir + "/" + name, payload);
+        items.push({ name, savedAt: Date.now(), size: payload.length, legacy: true });
+      }
+      items.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+      await store.setJSON(indexKey, items.slice(0, SAVE_KEEP));
+      await store.setJSON(marker, { at: Date.now(), count: got.size });
+      return items.slice(0, SAVE_KEEP);
+    } catch { return items; }
+  };
+  if (pathname === "/save") {
+    const name = String(body?.name || "");
+    if (!/^[\w.\-]+\.json$/.test(name)) return json({ error: "bad name" }, 400);
+    const plain = typeof body?.content === "string" ? body.content : JSON.stringify(body?.content || {});
+    if (!plain.includes('"gameId"') || plain.length > SAVE_MAX_BYTES)
+      return json({ error: "bad data" }, 400);
+    const data = encryptSave(identity, plain);
+    const savedAt = Date.now();
+    await store.set(dir + "/" + name, data);
+    let items = (await loadIndex()).filter((i) => i.name !== name);
+    items.unshift({ name, savedAt, size: data.length });
+    const drop = items.splice(SAVE_KEEP);
+    await store.setJSON(indexKey, items);
+    for (const old of drop) { try { await store.delete(dir + "/" + old.name); } catch {} }
+    return json({ ok: true, name, savedAt, size: data.length });
+  }
+  if (pathname === "/list") {
+    const items = await migrate(await loadIndex());
+    return json(items.map((i) => ({ name: i.name, size: i.size })));
+  }
+  // /load
+  const want = String(body?.name || "latest.json");
+  let items = await migrate(await loadIndex());
+  let item = items.find((i) => i.name === want) || (want === "latest.json" ? items[0] : null);
+  if (!item) return json({ error: "no save" }, 404);
+  const data = await store.get(dir + "/" + item.name, { type: "text" }).catch(() => null);
+  if (!data) return json({ error: "no save" }, 404);
+  try {
+    return new Response(decryptSave(identity, data),
+      { headers: { "Content-Type": "application/json" } });
+  } catch { return json({ error: "decrypt failed" }, 500); }
 }
 
 // QQ 邮箱 SMTP（465 隐式 TLS）：最小客户端，AUTH LOGIN + 授权码。
