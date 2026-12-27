@@ -301,7 +301,7 @@ function mqttCollect(filter, waitMs = 4500) {
   return (async () => {
     let last;
     for (const h of brokers) {
-      try { const g = await attempt(h); if (g.size) return g; last = new Error("empty"); }
+      try { return await attempt(h); } // 连上并订阅成功即算数，空也落迁移标记不再重试
       catch (e) { last = e; }
     }
     throw last || new Error("mqtt empty");
