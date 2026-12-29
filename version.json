@@ -1,8 +1,8 @@
 {
-  "versionName": "2.1.30",
-  "versionCode": 82,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.30.apk",
-  "notes": "强制大版本 2.1.30：新增小米账号登录自动提取 MAC 和 authkey（向导和设置里），小米账号不行再手填码或选日志提取。云存档与插件互通。覆盖安装数据保留，不要卸载。",
+  "versionName": "2.1.31",
+  "versionCode": 90,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.31.apk",
+  "notes": "强制大版本 2.1.31：修复手环存储查询无响应时同步失败——存储查询改为短超时重试，仍无响应跳过空间检查继续同步。覆盖安装数据保留，不要卸载。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
@@ -38,9 +38,9 @@
     },
     "texts": {}
   },
-  "minVersionCode": 82,
+  "minVersionCode": 90,
   "apkSize": 40347621,
-  "apkSha256": "3a6d8e54db2fecee8318449d4dfd9669760f25789b1a633dafdd8edc4ebb5daa",
+  "apkSha256": "29995f7cb8c7203462fb48ebddf08e8b178df4fdac18a7b4a56a5b3d42d289fb",
   "hotFull": {
     "mandatory": true,
     "mandatoryVersion": 56,
@@ -55,5 +55,5 @@
       }
     ]
   },
-  "revision": 2026122619
+  "revision": 2026122620
 }
