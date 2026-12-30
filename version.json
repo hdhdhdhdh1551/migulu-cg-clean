@@ -1,8 +1,8 @@
 {
-  "versionName": "2.1.31",
-  "versionCode": 90,
-  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.31.apk",
-  "notes": "强制大版本 2.1.31：修复手环存储查询无响应时同步失败——存储查询改为短超时重试，仍无响应跳过空间检查继续同步。覆盖安装数据保留，不要卸载。",
+  "versionName": "2.1.32",
+  "versionCode": 91,
+  "downloadUrl": "https://raw.githubusercontent.com/hdhdhdhdh1551/migulu-cg-clean/main/releases/CGImporter_2.1.32.apk",
+  "notes": "强制大版本 2.1.32：修复 SPP 连接无限卡死——连接改为12秒超时自动重试3次，失败明确报错。覆盖安装数据保留，不要卸载。",
   "hot": {
     "configVersion": 4,
     "mandatory": true,
@@ -38,9 +38,9 @@
     },
     "texts": {}
   },
-  "minVersionCode": 90,
-  "apkSize": 40347621,
-  "apkSha256": "29995f7cb8c7203462fb48ebddf08e8b178df4fdac18a7b4a56a5b3d42d289fb",
+  "minVersionCode": 91,
+  "apkSize": 40532130,
+  "apkSha256": "52265db980a0a1023b4e8a9587d9ef6a991b9e74707b904f7885fed7295a3f47",
   "hotFull": {
     "mandatory": true,
     "mandatoryVersion": 56,
@@ -55,5 +55,5 @@
       }
     ]
   },
-  "revision": 2026122620
+  "revision": 2026122621
 }
