@@ -23,12 +23,7 @@
     "speed": {},
     "downloadMirrors": [
       "https://gh-proxy.com/",
-      "https://gh-proxy.cn/",
-      "https://gh-proxy.org/",
-      "https://cors.isteed.cc/",
-      "https://ghproxy.vip/",
-      "https://gh.idayer.com/",
-      "https://gh.ddlc.top/"
+      "https://gh-proxy.org/"
     ],
     "cgTag": "v1",
     "theme": {
@@ -55,5 +50,5 @@
       }
     ]
   },
-  "revision": 2026122622
+  "revision": 2026122623
 }
